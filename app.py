@@ -8,6 +8,7 @@ db = SQLAlchemy(app)
 
 class Resolution(db.Model):
     id = db.Column(db.Integer, primary_key=True)
+    ip_addr = db.Column(db.String, nullable=False)
     author = db.Column(db.String, nullable=False)
     resolution = db.Column(db.String, nullable=False)
 
@@ -18,18 +19,29 @@ with app.app_context():
 
 @app.route("/", methods=["GET", "POST"])
 def index():
+    ip_addr = request.remote_addr
+    resolution = db.session.execute(
+        db.select(Resolution).filter_by(ip_addr=ip_addr)
+    ).scalar_one_or_none()
+
     if request.method == "POST":
         author = request.form.get("author")
-        resolution = request.form.get("resolution")
-        if author is None or resolution is None:
+        resolution_content = request.form.get("resolution")
+        if not author or not resolution_content:
             return "Missing fields", 400
-        db.session.add(Resolution(author=author, resolution=resolution))
+        if resolution is None:
+            db.session.add(
+                Resolution(ip_addr=ip_addr, author=author, resolution=resolution_content)
+            )
+        else:
+            resolution.author = author
+            resolution.resolution = resolution_content
         db.session.commit()
 
     resolutions = db.session.scalars(
         db.select(Resolution).order_by(Resolution.id)
     ).all()
-    return render_template("index.html", resolutions=resolutions)
+    return render_template("index.html", resolutions=resolutions, resolution=resolution)
 
 
 if __name__ == "__main__":

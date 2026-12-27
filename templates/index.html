@@ -11,8 +11,13 @@
         <div class="left-container half-container">
             <h1>resolutions</h1>
             <form method="post">
+                {% if resolution is not none %}
+                <label for="author">name: </label><input type="text" name="author" value="{{ resolution.author }}"required><br>
+                <label for="resolution">resolution: </label><br><textarea name="resolution" required>{{ resolution.resolution }}</textarea>
+                {% else %}
                 <label for="author">name: </label><input type="text" name="author" required><br>
                 <label for="resolution">resolution: </label><br><textarea name="resolution" required></textarea>
+                {% endif %}
                 <button type="submit">done</button>
             </form>
         </div>
