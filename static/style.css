@@ -1,0 +1,72 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Yanone+Kaffeesatz:wght@200..700&display=swap');
+
+:root {
+    /* pulled from https://catppuccin.com/palette/ (mocha) */
+    --mauve: #cba6f7;
+    --text: #cdd6f4;
+    --surface: #313244;
+    --overlay: #7c7f93;
+    --base: #1e1e2e;
+}
+
+body {
+    font-family: "Yanone Kaffeesatz", sans-serif;
+    font-weight: 300;
+    color: var(--text);
+    background-color: var(--base);
+    line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+    font-family: "DM Serif Display", serif;
+    color: var(--mauve);
+}
+
+p,
+label,
+textarea,
+button {
+    font-size: 1.2em;
+}
+
+input,
+textarea,
+button {
+    background-color: var(--overlay);
+    border-style: none;
+    color: var(--text);
+    font-family: "Yanone Kaffeesatz", sans-serif;
+    font-weight: 300;
+    text-transform: lowercase;
+}
+
+textarea {
+    width: 100%;
+    height: 30vh;
+    resize: none;
+}
+
+.container {
+    display: flex;
+    height: calc(100vh - 2em);
+}
+
+.half-container {
+    flex: 1;
+    overflow-y: auto;
+    margin: .5em;
+    padding: 1em;
+}
+
+.left-container,
+.resolution-container {
+    background-color: var(--surface);
+}
+
+.resolution-container {
+    margin: 1em;
+    padding: 1em;
+    text-transform: lowercase;
+}

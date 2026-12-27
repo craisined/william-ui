@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>resolutions</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        <div class="left-container half-container">
+            <h1>resolutions</h1>
+            <form method="post">
+                <label for="author">name: </label><input type="text" name="author" required><br>
+                <label for="resolution">resolution: </label><br><textarea name="resolution" required></textarea>
+                <button type="submit">done</button>
+            </form>
+        </div>
+        <div class="half-container">
+            <h1>get inspired</h1>
+            {% for resolution in resolutions %}
+            <div class="resolution-container">
+                <h2>{{ resolution["author"] }}</h2>
+                <p>{{ resolution["resolution"] }}</p>
+            </div>
+            {% else %}
+            <div class="resolution-container">
+                <h2>cayden (devman)</h2>
+                <p>have someone use my resolution tracker (be the first!)</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+
+</html>
